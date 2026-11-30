@@ -1,5 +1,5 @@
 {{- define "migrate-lint/md" -}}
-`atlas migrate lint` on **{{ if eq .Env.Dir "." }}working directory{{ else }}{{ .Env.Dir }}{{ end }}**
+`atlas migrate lint` on **{{ if eq .Env.Dir "." }}working directory{{ else }}{{ .Env.Dir }}{{ end }}**{{ with dirName }} for `{{ . }}`{{ end }}
 
 | Status | Step | Result |
 | :----: | :--- | :----- |

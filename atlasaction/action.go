@@ -2681,6 +2681,12 @@ func RenderTemplate(name string, data any, tc *TriggerContext) (string, error) {
 						return fmt.Sprintf("%d new statements detected", l)
 					}
 				},
+				"dirName": func() string {
+					if tc == nil || tc.Act == nil {
+						return ""
+					}
+					return tc.Act.GetInput("dir-name")
+				},
 				"filesDetected": func(files []*atlasexec.FileReport) string {
 					switch l := len(files); l {
 					case 0:
